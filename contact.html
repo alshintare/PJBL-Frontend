@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact</title>
+<style>
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+ body {
+   margin: 0;
+   padding: 0;
+   font-family: 'Poppins', sans-serif;
+   background: url('img/contact.jpg') center/cover no-repeat;
+   height: 100vh;
+   position: relative;
+   color: white;
+ }
+
+ .overlay {
+   width: 100%;
+   height: 100%;
+   position: absolute;
+   top: 0;
+   left: 0;
+   background: rgba(0,0,0,0.35);
+ }
+
+ /* Sidebar */
+ nav {
+   position: absolute;
+   top: 20px;
+   left: 20px;
+ }
+
+ .menu {
+   margin-top: 20px;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+ }
+ .menu a {
+   text-decoration: none;
+   color: white;
+   font-size: 20px;
+   padding: 5px 10px;
+   border-radius: 20px;
+ }
+ .menu a.active {
+   background: rgba(255,255,255,0.25);
+ }
+
+ /* Search */
+ .search {
+   display: flex;
+   align-items: center;
+   background: rgba(255,255,255,0.25);
+   width: 200px;
+   padding: 8px 15px;
+   border-radius: 30px;
+   backdrop-filter: blur(3px);
+   gap: 10px;
+ }
+ .search input {
+   background: transparent;
+   border: none;
+   outline: none;
+   color: white;
+   width: 100%;
+ }
+
+ /* Contact Box */
+ .contact-box {
+   position: absolute;
+   top: 50%;
+   right: 5%;
+   transform: translateY(-50%);
+   width: 55%;
+   height: 70%;
+   background: rgba(0,0,0,0.45);
+   border-radius: 30px;
+   padding: 30px;
+   border: 3px solid;
+ }
+
+ .contact-box h1 {
+   font-size: 60px;
+   margin: 0 0 20px 0;
+   color: #b7f7ff;
+ }
+
+ .input-field {
+   width: 90%;
+   padding: 15px;
+   font-size: 20px;
+   border-radius: 25px;
+   border: none;
+   outline: none;
+   margin-top: 25px;
+   background: rgba(255,255,255,0.25);
+   color: white;
+ }
+
+ textarea.input-field {
+   height: 120px;
+   resize: none;
+ }
+
+ .submit-btn {
+   margin-top: 30px;
+   padding: 12px 40px;
+   background: rgba(255,255,255,0.25);
+   color: white;
+   border: none;
+   border-radius: 25px;
+   font-size: 20px;
+   cursor: pointer;
+   float: right;
+ }
+ .submit-btn:hover {
+   background: rgba(255,255,255,0.4);
+ }
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+
+<nav>
+  <div class="search">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="search" />
+  </div>
+
+  <div class="menu">
+    <a href="home.html">Home</a>
+    <a href="#">Favorite</a>
+    <a href="kelingking.html">Categories</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+</nav>
+
+<div class="contact-box">
+  <h1>Contact</h1>
+  <input class="input-field" type="text" placeholder="Masukkan nama..." />
+  <input class="input-field" type="email" placeholder="Masukkan email..." />
+  <textarea class="input-field" placeholder="Kritik dan Saran"></textarea>
+  <button class="submit-btn" id="submitBtn">Kirim</button>
+</div>
+
+<script>
+ document.getElementById("submitBtn").onclick = () => {
+   alert("Terima kasih! Pesan Anda telah dikirim.");
+ };
+
+
+  const searchInput = document.getElementById("searchInput");
+
+  searchInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      let keyword = searchInput.value.toLowerCase().trim();
+
+      switch(keyword) {
+        case "pantai":
+          window.location.href = "kelingking.html";
+          break;
+        case "gunung":
+          window.location.href = "kintamani.html";
+          break;
+        case "seni":
+          window.location.href = "ubud.html";
+          break;
+        case "kontak":
+        case "contact":
+          window.location.href = "contact.html";
+          break;
+        default:
+          alert("Halaman tidak ditemukan. Coba: pantai, gunung, seni, kontak");
+      }
+    }
+  });
+
+</script>
+
+
+</body>
+</html>

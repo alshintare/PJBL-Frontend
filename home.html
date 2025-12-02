@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home</title>
+<style>
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+ body {
+   margin: 0;
+   padding: 0;
+   font-family: 'Poppins', sans-serif;
+   background: url('img/home.jpeg') center/cover no-repeat;
+   height: 100vh;
+ }
+
+ .overlay {
+   width: 100%;
+   height: 100%;
+   position: absolute;
+   top: 0;
+   left: 0;
+   background: rgba(0,0,0,0.35);
+ }
+
+ /* Search Bar */
+ .search {
+   position: absolute;
+   top: 30px;
+   left: 40px;
+   display: flex;
+   align-items: center;
+   background: rgba(255,255,255,0.25);
+   width: 200px;
+   padding: 8px 15px;
+   border-radius: 30px;
+   backdrop-filter: blur(3px);
+   gap: 10px;
+ }
+ .search input {
+   background: transparent;
+   border: none;
+   outline: none;
+   color: white;
+   width: 100%;
+ }
+
+ /* Text Content */
+ .title {
+   position: absolute;
+   top: 40%;
+   left: 10%;
+   transform: translateY(-50%);
+   color: white;
+ }
+
+ .title h3 { font-size: 30px; margin: 0; font-weight: 300; }
+ .title h1 { font-size: 100px; margin: 0; font-weight: 700; }
+
+ /* Explore Button */
+ .explore-btn {
+   margin-top: 20px;
+   display: inline-block;
+   padding: 10px 40px;
+   background: rgba(255,255,255,0.25);
+   backdrop-filter: blur(4px);
+   border-radius: 30px;
+   color: white;
+   font-size: 20px;
+   cursor: pointer;
+   text-decoration: none;
+   transition: 0.2s;
+ }
+ .explore-btn:hover {
+   background: rgba(255,255,255,0.4);
+ }
+
+ /* Right Arrow */
+ .arrow-right {
+   position: absolute;
+   top: 50%;
+   right: 40px;
+   transform: translateY(-50%);
+   font-size: 60px;
+   color: white;
+   cursor: pointer;
+   transition: 0.2s;
+ }
+ .arrow-right:hover { opacity: 0.7; }
+
+.footer {
+  width: 100%;
+  padding: 20px 0;
+  background: rgba(0, 0, 0, 0.4); /* transparan lembut */
+  color: white;
+  text-align: left;
+  font-size: 15px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+
+<div class="search">
+  <span>🔍</span>
+  <input type="text" id="searchInput" placeholder="search" />
+</div>
+
+<div class="title">
+  <h3>GOES TO</h3>
+  <h1>BALI</h1>
+  <a class="explore-btn" id="exploreBtn">Explore</a>
+</div>
+
+<div class="arrow-right" id="nextPageBtn">❯</div>
+
+<script>
+ document.getElementById("exploreBtn").onclick = () => {
+   window.location.href = "kelingking.html";
+ };
+ document.getElementById("nextPageBtn").onclick = () => {
+   window.location.href = "kelingking.html";
+ };
+ 
+  const searchInput = document.getElementById("searchInput");
+
+  searchInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      let keyword = searchInput.value.toLowerCase().trim();
+
+      switch(keyword) {
+        case "pantai":
+          window.location.href = "kelingking.html";
+          break;
+        case "gunung":
+          window.location.href = "kintamani.html";
+          break;
+        case "seni":
+          window.location.href = "ubud.html";
+          break;
+        case "kontak":
+        case "contact":
+          window.location.href = "contact.html";
+          break;
+        default:
+          alert("Halaman tidak ditemukan. Coba: pantai, gunung, seni, kontak");
+      }
+    }
+  });
+
+
+</script>
+
+</body>
+
+<footer class="footer">
+  &copy; Wisata Bali oleh Altheria_
+</footer>
+
+</html>

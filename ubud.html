@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ubud UI</title>
+<style>
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+ 
+ body {
+   margin: 0;
+   padding: 0;
+   font-family: 'Poppins', sans-serif;
+   background: url('img/ubud.jpg') center/cover no-repeat;
+   height: 100vh;
+   backdrop-filter: brightness(40%);
+ }
+ 
+ .overlay {
+   backdrop-filter: brightness(40%);
+   width: 100%;
+   height: 100%;
+   position: absolute;
+   top: 0;
+   left: 0;
+ }
+
+ /* Sidebar */
+ nav {
+   position: absolute;
+   top: 20px;
+   left: 20px;
+   color: white;
+ }
+
+ .menu {
+   margin-top: 20px;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+ }
+ .menu a {
+   text-decoration: none;
+   color: white;
+   font-size: 20px;
+ }
+
+ /* Search Bar */
+ .search {
+   display: flex;
+   align-items: center;
+   background: rgba(255,255,255,0.25);
+   width: 200px;
+   padding: 8px 15px;
+   border-radius: 30px;
+   backdrop-filter: blur(3px);
+   gap: 10px;
+ }
+ .search input {
+   background: transparent;
+   border: none;
+   outline: none;
+   color: white;
+   width: 100%;
+ }
+
+ /* Main Card */
+ .card {
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   transform: translate(-50%, -50%);
+   width: 70%;
+   height: 65%;
+   border-radius: 25px;
+   overflow: hidden;
+   box-shadow: 0 0 30px rgba(0,0,0,0.4);
+   background: rgba(255,255,255,0.1);
+   backdrop-filter: blur(8px);
+ }
+
+ .card img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+ }
+
+ /* Title */
+ .title {
+   position: absolute;
+   bottom: 20px;
+   left: 40px;
+   font-size: 70px;
+   font-weight: 700;
+   color: #FFFF;
+ }
+
+ /* Love Button */
+ .love {
+   position: absolute;
+   top: 20px;
+   right: 30px;
+   font-size: 40px;
+   cursor: pointer;
+   color: white;
+ }
+ .love.active {
+   color: red;
+ }
+
+ /* Navigation Arrows */
+ .arrow {
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   font-size: 50px;
+   color: white;
+   cursor: pointer;
+   padding: 10px;
+ }
+ .left { left: 20px; }
+ .right { right: 20px; }
+
+ /* Details Button */
+ .details {
+   position: absolute;
+   bottom: 20px;
+   right: 40px;
+   font-size: 18px;
+   color: white;
+   cursor: pointer;
+   text-decoration: none;
+   opacity: 0.9;
+ }
+ /* POPUP */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(3px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  width: 55%;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  color: white;
+  position: relative;
+  text-align: center;
+}
+
+.popup-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<nav>
+  <div class="search">
+    <span>🔍</span>
+    <input type="text" placeholder="search" />
+  </div>
+
+  <div class="menu">
+    <a href="home.html">Home</a>
+    <a href="#">Favorite</a>
+    <a href="kelingking.html" style="background: rgba(255,255,255,0.3); padding: 5px 10px; border-radius: 20px; color: #eee;">Categories</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="card" id="card">
+  <img id="card-img" src="img/ubud.jpg" />
+
+  <div class="love" id="loveBtn">🤍</div>
+  <div class="arrow left" id="prevBtn">❮</div>
+  <div class="arrow right" id="nextBtn">❯</div>
+  <div class="title" id="title">Ubud</div>
+  <a class="details" id="detailsBtn">See more detailes</a>
+</div>
+
+
+<!-- POPUP DETAIL -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+
+    <span id="closePopup" class="close-btn">✖</span>
+
+    <h2>Ubud</h2>
+
+    <img src="img/ubud.jpg" class="popup-img">
+
+    <p class="popup-text">
+      Ubud dikenal sebagai pusat seni dan budaya Bali. Di sini banyak galeri seni, 
+      pertunjukan tari tradisional, serta kerajinan tangan khas Bali. Alamnya juga luar biasa, 
+      dengan sawah berundak seperti Tegallalang Rice Terrace dan hutan tropis yang masih asri.
+      Nama “Ubud” berasal dari kata “ubad” yang berarti “obat”, karena dulu daerah ini terkenal
+      dengan tanaman herbal yang tumbuh subur. Sejak abad ke-8, Ubud menjadi pusat spiritual dan
+      pengobatan tradisional Bali. Pada abad ke-20, Ubud makin terkenal setelah banyak seniman
+      dari luar negeri datang dan berkolaborasi dengan seniman lokal, 
+      membentuk gaya seni khas Bali modern.
+    </p>
+
+  </div>
+</div>
+
+
+<script>
+ let loveBtn = document.getElementById("loveBtn");
+ loveBtn.onclick = () => {
+   loveBtn.classList.toggle("active");
+   loveBtn.textContent = loveBtn.classList.contains("active") ? "❤️" : "🤍";
+ };
+
+ document.getElementById("prevBtn").onclick = () => {
+   window.location.href = "kintamani.html";
+ };
+ document.getElementById("nextBtn").onclick = () => {
+   window.location.href = ".html";
+ };
+
+ // POPUP
+let popup = document.getElementById("popup");
+let closePopup = document.getElementById("closePopup");
+
+document.getElementById("detailsBtn").onclick = () => {
+  popup.style.display = "flex";
+};
+
+closePopup.onclick = () => {
+  popup.style.display = "none";
+};
+
+</script>
+
+</body>
+</html>
